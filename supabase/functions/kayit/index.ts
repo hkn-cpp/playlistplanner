@@ -32,6 +32,7 @@ Deno.serve(async (req) => {
   if (!error) return reply(200, "ok");
   if (error.code === "email_exists") return reply(409, "exists");
   if (error.code === "weak_password") return reply(400, "password");
+  if (error.code === "validation_failed") return reply(400, "email");
   console.error(error);
   return reply(500, "server");
 });
