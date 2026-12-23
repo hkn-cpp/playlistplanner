@@ -1,0 +1,162 @@
+/* Yedi gün, televizyon test ekranının yedi renk çubuğu. Renk yalnızca haftanın gününü anlatır. */
+:root{
+  --mavi:#2636d9;--mavi-koyu:#1b28ad;--gece:#12184a;--gece-2:#242b69;--buz:#e6ebfc;--kagit:#fff;--cizgi:#c5cdf0;--soluk:#4f5788;--hata:#b3142d;
+  --g1:#ffc928;--g2:#36d1dc;--g3:#5fd068;--g4:#ff8fc7;--g5:#ff7a5c;--g6:#a99bff;--g0:#fff;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--buz);color:var(--gece);font:400 1rem/1.5 Archivo,system-ui,sans-serif}
+h1,h2,h3,p,ul,fieldset{margin:0;padding:0;border:0}
+ul{list-style:none}
+a{color:inherit}
+[hidden]{display:none!important}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+.wide{font-stretch:125%;font-weight:800;letter-spacing:-.02em}
+:focus-visible{outline:3px solid var(--mavi);outline-offset:2px}
+.dark :focus-visible,.board :focus-visible{outline-color:#fff}
+
+button,.btn{font:600 .9375rem/1.2 Archivo,system-ui,sans-serif;min-height:44px;padding:0 16px;border:0;border-radius:8px;background:var(--buz);color:var(--gece);cursor:pointer}
+button:hover{background:var(--cizgi)}
+button:disabled{opacity:.4;cursor:default}
+button.main{background:var(--mavi);color:#fff;min-height:52px;padding:0 24px;font-size:1.0625rem;font-weight:700}
+button.main:hover{background:var(--mavi-koyu)}
+button.line{background:none;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+button.line:hover{background:#0000001a}
+button.danger{color:var(--hata)}
+.dark button.main{background:var(--g1);color:var(--gece)}
+.dark button.main:hover{background:#ffd75c}
+
+/* Üst şerit */
+header{display:flex;align-items:center;gap:12px;padding:16px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto;padding:0;background:none;color:inherit;font-stretch:112%;font-weight:800;font-size:1.0625rem}
+.brand:hover{background:none}
+.brand img{width:40px;height:40px;display:block}
+
+/* Açılış */
+.dark{background:var(--mavi);color:#fff}
+.hero{display:grid;gap:32px 56px;padding-block:32px 64px}
+.hero h1{font-size:clamp(2.6rem,9.5vw,4.9rem);line-height:.96;text-wrap:balance}
+.hero .say{font-size:1.125rem;max-width:34em;margin:20px 0 28px}
+.hero form label{display:block;font-weight:600;margin-bottom:6px}
+.links{display:grid;gap:10px}
+textarea{resize:vertical;min-height:92px}
+textarea,input,select{font:500 1rem/1.4 Archivo,system-ui,sans-serif;color:var(--gece);background:#fff;border:1.5px solid var(--cizgi);border-radius:8px;padding:12px;width:100%;min-height:48px}
+.hint{font-size:.875rem;margin-top:8px}
+.err{font-weight:600;margin-top:10px}
+.err:empty{display:none}
+.dark .err{background:#fff;color:var(--hata);padding:10px 12px;border-radius:8px}
+.err{color:var(--hata)}
+
+/* Hafta panosu */
+.board{background:var(--gece);color:#fff;border-radius:14px;padding:18px}
+.board-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;min-height:44px}
+.board-top h2{font-size:1.0625rem;font-weight:700}
+.board-top button{background:var(--gece-2);color:#fff;min-width:44px;padding:0 12px;font-size:1.125rem}
+.board-top button:hover{background:#343c86}
+.row{display:grid;grid-template-columns:52px 1fr;gap:10px;align-items:center;width:100%;min-height:46px;padding:4px 6px;margin:0 -6px;width:calc(100% + 12px);background:none;color:#fff;text-align:left;border-radius:8px;font-weight:500}
+button.row:hover{background:var(--gece-2)}
+.row[aria-pressed=true]{background:var(--gece-2);box-shadow:inset 4px 0 0 var(--c)}
+.row b{display:block;color:var(--c);font-weight:800;font-stretch:110%;line-height:1.15}
+.row small{font-size:.8125rem;color:#c9cff5}
+.track{display:flex;gap:3px;height:34px;min-width:0;background:var(--gece-2);border-radius:4px;overflow:hidden}
+.row[aria-pressed=true] .track{background:#343c86}
+.off .track{background:none;box-shadow:inset 0 -1.5px 0 var(--gece-2)}
+
+.block{flex:none;min-width:3px;background:var(--c);color:var(--gece);border-radius:4px;padding:0 7px;line-height:34px;font-size:.8125rem;font-weight:600;font-stretch:88%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.block.tiny{padding:0;color:transparent}
+.block.done{opacity:.38}
+.demo .slide{display:grid;gap:4px;margin-top:16px}
+.demo output{font-size:1.75rem;line-height:1.1}
+.demo .slide label{font-weight:600}
+input[type=range]{accent-color:var(--g1);padding:0;border:0;background:none;min-height:44px}
+.demo p{color:#c9cff5;font-size:.9375rem}
+
+/* Plan */
+.plan-head{display:grid;gap:14px;padding:12px 0 24px}
+.plan-head h1{font-size:clamp(1.7rem,5vw,2.75rem);line-height:1.05;overflow-wrap:anywhere}
+.facts{display:flex;flex-wrap:wrap;gap:4px 28px}
+.facts b{font-weight:800;font-stretch:112%}
+.bar{height:12px;border-radius:4px;background:#ffffff40;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--g1)}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:-1px}
+.tabs button{background:none;color:#fff;border-radius:8px 8px 0 0;min-height:48px}
+.tabs button:hover{background:var(--mavi-koyu)}
+.tabs button[aria-pressed=true]{background:var(--buz);color:var(--gece);font-weight:800}
+.body{padding-block:24px 72px}
+.split{display:grid;gap:20px;align-items:start}
+.day{background:var(--kagit);border-radius:14px;overflow:hidden}
+.day-top{background:var(--c);padding:16px 20px;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:4px 16px}
+.day-top.d0{border-bottom:2px solid var(--buz)}
+.day-top h2{font-size:clamp(1.6rem,5vw,2.25rem);line-height:1}
+.day-top p{font-weight:600}
+.day-in{padding:4px 20px 20px}
+.v{display:grid;grid-template-columns:28px 1fr auto;gap:4px 12px;align-items:start;padding:14px 0;border-bottom:1.5px solid var(--buz)}
+.v input[type=checkbox]{width:26px;height:26px;min-height:0;margin:0;accent-color:var(--mavi);cursor:pointer}
+.v a,.v .t{font-weight:600;overflow-wrap:anywhere;text-decoration:none}
+.v a:hover{text-decoration:underline}
+.v.done a{color:var(--soluk);text-decoration:line-through}
+.v .len{color:var(--soluk);font-size:.875rem;font-variant-numeric:tabular-nums;grid-column:2}
+.v .mv{display:flex;gap:4px;grid-row:1/3;grid-column:3}
+.v .mv button{min-width:44px;padding:0;font-size:1.25rem}
+.acts{display:flex;flex-wrap:wrap;gap:8px;padding-top:16px}
+.note{background:var(--gece);color:#fff;border-radius:14px;padding:16px 20px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;margin-bottom:20px}
+.note p b{display:block;font-size:1.125rem}
+.empty{padding:20px 0 4px;color:var(--soluk)}
+.undo{position:fixed;left:50%;translate:-50%;bottom:max(16px,env(safe-area-inset-bottom));z-index:2;background:var(--gece);color:#fff;border-radius:10px;padding:8px 8px 8px 18px;display:flex;align-items:center;gap:16px;font-weight:600;box-shadow:0 0 0 2px #fff}
+.weeks{display:grid;gap:16px}
+.done-mark{font-weight:700}
+
+/* Formlar */
+.sheet{background:var(--kagit);border-radius:14px;padding:24px 20px}
+.setup{display:grid;gap:20px}
+.fields{display:grid;gap:22px}
+.f,legend{display:block;font-weight:700}
+.f>input,.f>select{margin-top:6px}
+legend{margin-bottom:6px;padding:0}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pills label{position:relative;flex:1 0 auto}
+.pills input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.pills span{display:grid;place-items:center;min-height:48px;min-width:44px;padding:0 12px;border-radius:8px;background:var(--buz);color:var(--soluk);font-weight:600}
+.pills input:checked+span{background:var(--c,var(--gece));color:var(--k,#fff);font-weight:800}
+.pills.wd input:checked+span{box-shadow:inset 0 0 0 1.5px var(--gece)}
+.pills input:focus-visible+span{outline:3px solid var(--mavi);outline-offset:2px}
+details summary{cursor:pointer;font-weight:700;min-height:44px;display:list-item;padding:10px 0}
+.pick{max-height:380px;overflow:auto;border-top:1.5px solid var(--buz)}
+.pick .v{cursor:pointer}
+.result{font-size:1.125rem;font-weight:600;margin-top:16px}
+.result.bad{color:var(--g1)}
+.settings{display:grid;gap:16px;max-width:720px}
+.settings .sheet{display:grid;gap:12px;justify-items:start}
+.settings h2{font-size:1.25rem}
+.settings .acts{padding-top:0}
+dialog{border:0;border-radius:14px;padding:28px 24px;width:min(420px,calc(100vw - 32px));color:var(--gece)}
+dialog::backdrop{background:#12184ab3}
+dialog form{display:grid;gap:18px}
+dialog h2{font-size:1.75rem;line-height:1.05}
+dialog .swap{background:none;text-decoration:underline;justify-self:center}
+footer.wrap{padding-block:24px 40px;color:var(--soluk);font-size:.9375rem;display:flex;flex-wrap:wrap;gap:8px 24px}
+
+@media (min-width:900px){
+  .hero{grid-template-columns:1fr 1.02fr;align-items:center;padding-block:48px 88px}
+  .hero h1{font-size:clamp(3.4rem,5.6vw,4.9rem)}
+  .board{padding:24px}
+  .row{grid-template-columns:64px 1fr;min-height:52px}
+  .track{height:40px}.block{line-height:40px}
+  .split{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
+  .split .board{position:sticky;top:20px}
+  .setup{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start}
+  .setup aside{position:sticky;top:20px}
+  .weeks{grid-template-columns:1fr 1fr}
+  .sheet{padding:28px}
+  .day-top{padding:20px 28px}.day-in{padding:4px 28px 28px}
+}
+
+/* Bir video gün değiştirince bloğu yeni gününe kayar. */
+::view-transition{pointer-events:none}
+::view-transition-old(root),::view-transition-new(root){animation:none}
+::view-transition-old(root){display:none}
+::view-transition-group(*){animation-duration:.28s;animation-timing-function:cubic-bezier(.3,.7,.2,1)}
+@media (prefers-reduced-motion:no-preference){
+  .demo.intro .block{animation:gir .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--n)*45ms)}
+  @keyframes gir{from{transform:translateX(-40px);opacity:0}}
+}
