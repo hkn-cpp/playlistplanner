@@ -46,3 +46,7 @@ Testler (Node 22 ve üstü): `npm test`
 ## Lisans
 
 [MIT](LICENSE)
+
+Made by
+
+<a href="https://lagari.tr"><img src="docs/lagari.png" width="234" alt="Lagari"></a>

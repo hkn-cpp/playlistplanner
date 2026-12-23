@@ -134,9 +134,13 @@ dialog::backdrop{background:#12184ab3}
 dialog form{display:grid;gap:18px}
 dialog h2{font-size:1.75rem;line-height:1.05}
 dialog .swap{background:none;text-decoration:underline;justify-self:center}
-footer.wrap{padding-block:24px 40px;color:var(--soluk);font-size:.9375rem;display:flex;flex-wrap:wrap;gap:8px 24px}
+footer.wrap{padding-block:24px 40px;color:var(--soluk);font-size:.9375rem;display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px}
+.by{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;border-radius:8px;background:var(--gece);color:#fff;font-weight:600;text-decoration:none}
+.by:hover{background:var(--gece-2)}
+.by img{display:block}
 
 @media (min-width:900px){
+  footer .by{margin-left:auto}
   .hero{grid-template-columns:1fr 1.02fr;align-items:center;padding-block:48px 88px}
   .hero h1{font-size:clamp(3.4rem,5.6vw,4.9rem)}
   .board{padding:24px}

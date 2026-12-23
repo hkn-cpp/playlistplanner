@@ -54,8 +54,8 @@ const home = () => `<div class="dark"><div class="wrap">${header()}
 <form id="fetch"><label for="links">Playlist bağlantısı</label><div class="links"><textarea id="links" name="links" rows="2" required placeholder="https://www.youtube.com/playlist?list=…" aria-describedby="hint err"></textarea><button class="main">Videoları getir</button></div>
 <p class="hint" id="hint">Birden fazla playlist için her satıra bir bağlantı yaz. Playlist herkese açık ya da liste dışı olmalı.</p><p class="err" id="err" role="alert"></p></form></div>
 <section class="board demo${intro ? ' intro' : ''}" aria-label="Örnek hafta"><div id="demo-rows"></div>
-<div class="slide"><label for="demo-range">Günde ne kadar izlersin?</label><output id="demo-min" class="wide" for="demo-range"></output><input type="range" id="demo-range" min="40" max="180" step="10" value="${minutes}"><p id="demo-end"></p></div></section></main></div></div>
-<footer class="wrap"><a href="https://github.com/hkn-cpp/playlistplanner">Kaynak kodu GitHub'da</a><span>YouTube ile resmi bir bağı yoktur.</span></footer>`;
+<div class="slide"><label for="demo-range">Günde ne kadar izlersin?</label><output id="demo-min" class="wide" for="demo-range"></output><input type="range" id="demo-range" min="40" max="180" step="10" value="${minutes}"><p id="demo-end"></p></div></section></main></div></div>`;
+const footer = `<footer class="wrap"><a href="https://github.com/hkn-cpp/playlistplanner">Kaynak kodu GitHub'da</a><span>YouTube ile resmi bir bağı yoktur.</span><a class="by" href="https://lagari.tr" target="_blank" rel="noopener">Made by <img src="/lagari.png" alt="Lagari" width="126" height="20"></a></footer>`;
 
 const header = () => `<header><button class="brand" data-go="${state.plans.length ? 'plan' : 'home'}"><img src="/logo.svg" alt="">Playlist Planım</button>${
   view === 'home' && state.plans.length ? '<button class="line" data-go="plan">Planıma dön</button>' : view === 'plan' ? '<button class="line" data-go="home">Yeni plan</button>' : ''}${
@@ -147,7 +147,7 @@ const settings = () => `<div class="settings"><section class="sheet"><h2 class="
 
 function render() {
   if (view === 'plan' && !plan()) { cur = state.plans[0]?.id; picked = null; if (!cur) view = 'home'; }
-  app.innerHTML = { home, setup, plan: planView }[view]();
+  app.innerHTML = { home, setup, plan: planView }[view]() + footer;
   if (view === 'home') { demo(); intro = false; }
   if (view === 'setup') preview();
 }
